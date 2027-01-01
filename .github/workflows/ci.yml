@@ -17,6 +17,13 @@ jobs:
       matrix:
         os: [ubuntu-latest, windows-latest, macos-latest]
         node: [22, 24]
+        # macOS runners are scarce: two queued macOS legs regularly exceeded
+        # the queue window and were cancelled before starting. One macOS leg
+        # (on the current LTS) still covers the darwin code paths; Node 22
+        # remains covered on Ubuntu and Windows.
+        exclude:
+          - os: macos-latest
+            node: 22
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1
         with:
