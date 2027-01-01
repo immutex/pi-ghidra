@@ -134,7 +134,7 @@ optional `cwd` argument for relative binary paths. It implements `initialize`,
 | Ghidra | 12.x |
 | JDK | 21 or newer |
 | Node.js | 22.19+ (MCP server only; Pi and omp bundle their runtime) |
-| Pi | 1.x, or omp 18.x, or any MCP client |
+| Pi | 1.x, or omp, or any MCP client |
 
 ## Setup
 

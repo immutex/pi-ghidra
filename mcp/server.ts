@@ -1,7 +1,7 @@
 // MCP stdio wrapper around pi-ghidra's runtime, so any MCP client (Command
 // Code, Claude Desktop, omp, ...) gets the same `ghidra` tool the Pi extension
 // exposes. Zero dependencies: newline-delimited JSON-RPC 2.0 over stdio.
-// Run with `node mcp/server.ts` on Node >= 22.18 (native type stripping).
+// Run with `node mcp/server.ts` on Node >= 22.19 (native type stripping; see `engines`).
 import { readFileSync } from "node:fs";
 import { dirname, join } from "node:path";
 import { createInterface } from "node:readline";
@@ -18,6 +18,7 @@ import { truncateUtf8 } from "../src/text.ts";
 
 const SERVER_NAME = "pi-ghidra";
 const SUPPORTED_PROTOCOL_VERSIONS = [
+	"2025-11-25",
 	"2025-06-18",
 	"2025-03-26",
 	"2024-11-05",

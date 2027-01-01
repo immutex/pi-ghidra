@@ -7,7 +7,7 @@ that matter in review, and the checks CI runs.
 
 Requirements:
 
-- Node.js 20+ (22.18+ to run the MCP server directly)
+- Node.js 22.19+ (see `engines`; also required to run the MCP server directly)
 - JDK 21+
 - Ghidra 12.x
 

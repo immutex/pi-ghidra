@@ -6,6 +6,33 @@ All notable changes are documented here. The format follows
 
 ## [Unreleased]
 
+## [0.4.0] - 2027-01-01
+
+### Added
+
+- MCP protocol `2025-11-25` negotiation. Clients requesting it previously fell
+  back to `2024-11-05`.
+
+### Changed
+
+- Development dependencies updated: `@earendil-works/pi-coding-agent` 1.12.0,
+  TypeScript 7.1.2, `tsx` 4.23.18, `typebox` 1.4.13, `@types/node` 26.6.12.
+  Specs are now caret ranges instead of floating `latest`/`*` tags, so the
+  intended majors are visible in `package.json` and Dependabot bumps ranges.
+- CI runs once per pull request (push builds limited to `main`), cancels
+  superseded runs, and times jobs out at 10 minutes. The macOS leg runs on
+  Node 24 only; queued macOS runners repeatedly cancelled the second macOS
+  leg before it started. Node 22 remains covered on Ubuntu and Windows.
+- Supersedes 0.3.1, which was committed but never published to npm.
+
+### Fixed
+
+- `set_analysis_options` can now set enum-typed and file-typed analysis
+  options (every enum option previously failed with a Ghidra type error), and
+  invalid numeric or enum values now name the option and the rejected value.
+- Dev-only `minimatch` advisories (via pi-coding-agent) cleared with an npm
+  `overrides` pin; `npm audit` reports no vulnerabilities.
+
 ## [0.3.1] - 2026-10-20
 
 ### Changed

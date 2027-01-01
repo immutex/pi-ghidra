@@ -1,5 +1,6 @@
 //@category Pi
 
+import java.io.File;
 import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
@@ -626,14 +627,30 @@ public class PiGhidra extends GhidraScript {
             if (!options.contains(entry.getKey())) throw new IllegalArgumentException("Unknown analysis option: " + entry.getKey());
             Object current = options.getObject(entry.getKey(), null);
             String text = entry.getValue().getAsString();
-            if (current instanceof Boolean) options.putObject(entry.getKey(), Boolean.parseBoolean(text));
-            else if (current instanceof Integer) options.putObject(entry.getKey(), Integer.parseInt(text));
-            else if (current instanceof Long) options.putObject(entry.getKey(), Long.parseLong(text));
-            else if (current instanceof Float) options.putObject(entry.getKey(), Float.parseFloat(text));
-            else if (current instanceof Double) options.putObject(entry.getKey(), Double.parseDouble(text));
-            else options.putObject(entry.getKey(), text);
+            try {
+                if (current instanceof Boolean) options.putObject(entry.getKey(), Boolean.parseBoolean(text));
+                else if (current instanceof Integer) options.putObject(entry.getKey(), Integer.parseInt(text));
+                else if (current instanceof Long) options.putObject(entry.getKey(), Long.parseLong(text));
+                else if (current instanceof Float) options.putObject(entry.getKey(), Float.parseFloat(text));
+                else if (current instanceof Double) options.putObject(entry.getKey(), Double.parseDouble(text));
+                else if (current instanceof Enum) options.putObject(entry.getKey(), enumValue(current, text, entry.getKey()));
+                else if (current instanceof File) options.putObject(entry.getKey(), new File(text));
+                else options.putObject(entry.getKey(), text);
+            } catch (NumberFormatException error) {
+                throw new IllegalArgumentException("Invalid numeric value for analysis option " + entry.getKey() + ": " + text, error);
+            }
         }
         return analysisOptions();
+    }
+
+    private Object enumValue(Object current, String text, String key) {
+        Enum<?>[] constants = (Enum<?>[]) ((Enum<?>) current).getDeclaringClass().getEnumConstants();
+        for (Enum<?> constant : constants) {
+            if (constant.name().equals(text) || constant.name().equalsIgnoreCase(text) || constant.toString().equals(text)) {
+                return constant;
+            }
+        }
+        throw new IllegalArgumentException("Invalid value for analysis option " + key + ": " + text);
     }
 
     private JsonObject continueAnalysis() throws Exception {

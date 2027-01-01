@@ -1,6 +1,6 @@
 {
   "name": "pi-ghidra",
-  "version": "0.3.1",
+  "version": "0.4.0",
   "description": "Autonomous headless Ghidra 12 reverse engineering for Pi, omp, and MCP clients: decompile, xrefs, call graphs, strings, memory, and patches without the GUI.",
   "type": "module",
   "license": "MIT",
@@ -70,11 +70,14 @@
     "typebox": "*"
   },
   "devDependencies": {
-    "@earendil-works/pi-coding-agent": "latest",
-    "@types/node": "latest",
-    "tsx": "latest",
-    "typebox": "latest",
-    "typescript": "latest"
+    "@earendil-works/pi-coding-agent": "^1.12.0",
+    "@types/node": "^26.6.12",
+    "tsx": "^4.23.18",
+    "typebox": "^1.4.13",
+    "typescript": "^7.1.2"
+  },
+  "overrides": {
+    "minimatch": "^11.0.33"
   },
   "engines": {
     "node": ">=22.19.0"
